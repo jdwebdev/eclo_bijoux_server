@@ -13,21 +13,21 @@ const saleCtrl = require("../controllers/sale");
 router.get("/", cors(), testCtrl.home);
 router.get("/test", testCtrl.testFunc);
 
-router.get("/product", productCtrl.getAllProducts); //? to add "auth"
+router.get("/product", cors(), productCtrl.getAllProducts); //? to add "auth"
 router.post("/product", cors(), productCtrl.newProduct); //? to add "auth"
 router.put("/product", cors(), productCtrl.updateProduct); //? to add "auth"
 
 // router.get("/event", eventCtrl.getAllEvents); //? to add "auth"
-router.get("/event", eventCtrl.getAllEventsPopulate);
+router.get("/event", cors(), eventCtrl.getAllEventsPopulate);
 router.post("/event", cors(), eventCtrl.newEvent); //? to add "auth"
 router.put("/event", cors(), eventCtrl.updateEvent); //? to add "auth"
 
-router.get("/event_products", eventProductCtrl.getAllEventProducts); //? to add "auth"
-router.get("/one_event_products/:id", eventProductCtrl.getOneEventProducts); //? to add "auth"
+router.get("/event_products", cors(), eventProductCtrl.getAllEventProducts); //? to add "auth"
+router.get("/one_event_products/:id", cors(), eventProductCtrl.getOneEventProducts); //? to add "auth"
 router.post("/event_product", cors(), eventProductCtrl.newEventProduct); //? to add "auth"
 router.put("/event_product", cors(), eventProductCtrl.updateEventProduct); //? to add "auth"
 
-router.get("/sale", saleCtrl.getAllSales); //? to add "auth"
+router.get("/sale", cors(), saleCtrl.getAllSales); //? to add "auth"
 router.post("/sale", cors(), saleCtrl.newSale); //? to add "auth"
 router.put("/sale", cors(), saleCtrl.updateSale); //? to add "auth"
 router.delete("/event_sales/:id", cors(), saleCtrl.deleteEventSales); //? to add "auth"

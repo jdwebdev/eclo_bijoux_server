@@ -1,3 +1,3 @@
-# KanaWorld - Server 
+# Eclo Bijoux - Server Test
 
 Test Server
